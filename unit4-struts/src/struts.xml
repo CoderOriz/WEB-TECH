@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "http://struts.apache.org/dtds/struts-2.5.dtd">
+<struts>
+  <package name="default" extends="struts-default">
+    <interceptors>
+      <interceptor name="log" class="com.example.LogInterceptor"/>
+      <interceptor-stack name="appStack">
+        <interceptor-ref name="log"/>
+        <interceptor-ref name="defaultStack"/>
+      </interceptor-stack>
+    </interceptors>
+    <default-interceptor-ref name="appStack"/>
+
+    <action name="hello" class="com.example.HelloAction">
+      <!-- Result type 1: dispatcher (default JSP forward) -->
+      <result name="success" type="dispatcher">/success.jsp</result>
+      <!-- Result type 2: redirect (HTTP 302 redirect) -->
+      <result name="goRedirect" type="redirect">/index.jsp</result>
+    </action>
+  </package>
+</struts>
